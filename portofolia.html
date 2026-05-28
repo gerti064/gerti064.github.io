@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Gerti Rexhepi | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #05070d;
+      --bg-soft: #0b1020;
+      --panel: rgba(255, 255, 255, 0.055);
+      --panel-strong: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.68);
+      --muted-2: rgba(248, 250, 252, 0.48);
+      --line: rgba(255, 255, 255, 0.12);
+      --blue: #60a5fa;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --purple: #a78bfa;
+      --orange: #f59e0b;
+      --shadow: 0 30px 100px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 10%, rgba(96, 165, 250, 0.18), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(167, 139, 250, 0.14), transparent 28%),
+        linear-gradient(135deg, #05070d 0%, #080d19 45%, #0b1020 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .navbar-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 14px 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(5, 7, 13, 0.72);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #03101c;
+      font-weight: 900;
+      box-shadow: 0 10px 35px rgba(96, 165, 250, 0.24);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      list-style: none;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      padding: 9px 15px;
+      border-radius: 999px;
+      color: rgba(248, 250, 252, 0.68);
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-cta {
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #05070d;
+      font-size: 14px;
+      font-weight: 900;
+      transition: 0.25s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 45px rgba(255, 255, 255, 0.14);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 150px 0 90px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 58px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      color: rgba(248, 250, 252, 0.76);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 7px rgba(52, 211, 153, 0.12);
+    }
+
+    h1 {
+      max-width: 850px;
+      font-size: clamp(46px, 7vw, 86px);
+      line-height: 0.96;
+      letter-spacing: -4.2px;
+      font-weight: 900;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #93c5fd 35%, #67e8f9 72%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      max-width: 710px;
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.85;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #05070d;
+    }
+
+    .btn-primary:hover,
+    .btn-glass:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-glass {
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.055);
+      color: #ffffff;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 42px;
+      max-width: 700px;
+    }
+
+    .stat {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(16px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      letter-spacing: -1px;
+    }
+
+    .stat span {
+      color: var(--muted-2);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .profile-card {
+      position: relative;
+      padding: 1px;
+      border-radius: 38px;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.35), rgba(255, 255, 255, 0.09), rgba(34, 211, 238, 0.22));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .profile-inner {
+      min-height: 470px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px;
+      border-radius: 37px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(96, 165, 250, 0.15), transparent 34%),
+        radial-gradient(circle at 95% 90%, rgba(34, 211, 238, 0.12), transparent 36%),
+        rgba(8, 13, 25, 0.94);
+    }
+
+    .profile-label {
+      color: var(--muted-2);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .profile-inner h2 {
+      margin-top: 18px;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+    }
+
+    .profile-inner p {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .profile-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .profile-list div {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .profile-list span {
+      color: var(--muted-2);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .profile-list strong {
+      color: #ffffff;
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .floating-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .floating-tags span {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    section {
+      padding: 105px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 38px;
+    }
+
+    .label {
+      display: inline-flex;
+      margin-bottom: 14px;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .section-head h2,
+    .contact-card h2 {
+      max-width: 760px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -2.5px;
+    }
+
+    .section-head p {
+      max-width: 450px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .about-panel {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+    }
+
+    .glass-card {
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 32px;
+      background: rgba(255,255,255,0.045);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 22px 70px rgba(0,0,0,0.18);
+    }
+
+    .about-card {
+      padding: 34px;
+    }
+
+    .about-card h3 {
+      margin-bottom: 16px;
+      font-size: 26px;
+      letter-spacing: -1px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+      padding: 32px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .timeline-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: rgba(96, 165, 250, 0.13);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .timeline-item h4 {
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item p {
+      color: var(--muted-2);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .skill-card {
+      min-height: 118px;
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 26px;
+      background: rgba(255,255,255,0.045);
+      transition: 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .skill-card span {
+      display: block;
+      margin-bottom: 22px;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .skill-card h3 {
+      font-size: 17px;
+      letter-spacing: -0.5px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .project-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 32px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at top right, var(--glow), transparent 38%),
+        rgba(255,255,255,0.045);
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.2);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.25);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+      padding: 26px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .project-number {
+      color: rgba(255,255,255,0.3);
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -3px;
+    }
+
+    .project-type {
+      display: inline-flex;
+      width: fit-content;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: rgba(255,255,255,0.72);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .project-content h3 {
+      margin-bottom: 14px;
+      font-size: 34px;
+      letter-spacing: -1.5px;
+    }
+
+    .project-content p {
+      max-width: 680px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .project-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .detail-box {
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.045);
+    }
+
+    .detail-box span {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted-2);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .detail-box strong {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .tag {
+      padding: 8px 11px;
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.76);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      transition: 0.25s ease;
+    }
+
+    .project-link.live {
+      background: #ffffff;
+      color: #05070d;
+    }
+
+    .project-link.secondary {
+      border: 1px solid rgba(255,255,255,0.13);
+      background: rgba(255,255,255,0.055);
+      color: #ffffff;
+    }
+
+    .project-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-card {
+      position: relative;
+      padding: 56px;
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 38px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(96, 165, 250, 0.16), transparent 34%),
+        radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.12), transparent 34%),
+        rgba(255,255,255,0.045);
+      box-shadow: var(--shadow);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .contact-card p {
+      max-width: 680px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 30px 0 44px;
+      color: rgba(248, 250, 252, 0.42);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: reveal 0.85s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-panel,
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        max-width: 620px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 18px;
+      }
+
+      .project-meta {
+        min-height: auto;
+        gap: 34px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+
+      .navbar {
+        border-radius: 28px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 10px 14px;
+      }
+
+      .hero {
+        padding-top: 135px;
+      }
+
+      h1 {
+        letter-spacing: -2.6px;
+      }
+
+      .hero-text {
+        font-size: 16px;
+      }
+
+      .stats,
+      .skills-grid,
+      .project-details {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        padding: 18px;
+        border-radius: 28px;
+      }
+
+      .project-meta {
+        padding: 22px;
+      }
+
+      .project-content h3 {
+        font-size: 28px;
+      }
+
+      .contact-card {
+        padding: 34px 22px;
+      }
+
+      .actions,
+      .project-links {
+        flex-direction: column;
+      }
+
+      .btn,
+      .project-link {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navbar-wrap">
+    <nav class="navbar">
+      <a href="#home" class="brand">
+        <span class="brand-mark">G</span>
+        <span>Gerti Rexhepi</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a class="nav-cta" href="mailto:gertirexhepi06@gmail.com">Contact</a>
+    </nav>
+  </div>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Web developer focused on real client-style projects
+          </div>
+
+          <h1>
+            I design and build <span class="gradient-text">modern websites, systems, and mobile apps.</span>
+          </h1>
+
+          <p class="hero-text">
+            I am Gerti Rexhepi, a Software Engineering student building practical digital products with clean interfaces,
+            responsive layouts, backend logic, databases, and deployment-ready structure. My work includes business
+            websites, booking platforms, investment/company websites, and an iOS food app.
+          </p>
+
+          <div class="actions">
+            <a href="#projects" class="btn btn-primary">View Selected Work</a>
+            <a href="https://github.com/gerti064" target="_blank" class="btn btn-glass">GitHub Profile</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>5</strong>
+              <span>Featured projects</span>
+            </div>
+
+            <div class="stat">
+              <strong>Web + iOS</strong>
+              <span>Project experience</span>
+            </div>
+
+            <div class="stat">
+              <strong>Full-stack</strong>
+              <span>Frontend, backend, database</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="profile-card reveal delay-2">
+          <div class="profile-inner">
+            <div>
+              <span class="profile-label">Portfolio Overview</span>
+              <h2>Building projects with real use cases, not only practice pages.</h2>
+              <p>
+                My focus is on creating polished digital products that feel useful, clear, and professional for businesses,
+                clients, and users.
+              </p>
+
+              <div class="profile-list">
+                <div>
+                  <span>Focus</span>
+                  <strong>Websites, apps, systems</strong>
+                </div>
+
+                <div>
+                  <span>Frontend</span>
+                  <strong>React, HTML, CSS, JavaScript</strong>
+                </div>
+
+                <div>
+                  <span>Backend</span>
+                  <strong>Node.js, APIs, MySQL</strong>
+                </div>
+
+                <div>
+                  <span>Mobile</span>
+                  <strong>iOS app experience</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-tags">
+              <span>React</span>
+              <span>Node.js</span>
+              <span>MySQL</span>
+              <span>Responsive UI</span>
+              <span>iOS App</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">About Me</span>
+            <h2>Software Engineering student with practical project experience.</h2>
+          </div>
+
+          <p>
+            I build projects that combine design, usability, structure, and functionality.
+          </p>
+        </div>
+
+        <div class="about-panel">
+          <div class="about-card glass-card reveal delay-1">
+            <h3>Who I am</h3>
+            <p>
+              I am a Software Engineering student at South East European University with experience creating websites,
+              web systems, and mobile app interfaces. I focus on building clean, responsive, and professional projects
+              that can be used for businesses, portfolios, services, bookings, and ordering systems.
+            </p>
+          </div>
+
+          <div class="timeline glass-card reveal delay-2">
+            <div class="timeline-item">
+              <div class="timeline-icon">01</div>
+              <div>
+                <h4>Business Websites</h4>
+                <p>
+                  I create professional websites for companies and services with clear structure, modern sections,
+                  mobile responsiveness, and strong visual presentation.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-icon">02</div>
+              <div>
+                <h4>Web Applications</h4>
+                <p>
+                  I build practical systems such as booking platforms, admin-style workflows, forms, dynamic data,
+                  and database-connected features.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-icon">03</div>
+              <div>
+                <h4>Mobile App Interfaces</h4>
+                <p>
+                  I work on mobile-first experiences, including Damask as an iOS app focused on food ordering,
+                  usability, and clean screens.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Skills</span>
+            <h2>Tools and technologies I use in my projects.</h2>
+          </div>
+
+          <p>
+            My current stack covers frontend development, backend APIs, databases, version control, and deployment basics.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <span>Frontend</span>
+            <h3>HTML, CSS, JavaScript</h3>
+          </div>
+
+          <div class="skill-card">
+            <span>Framework</span>
+            <h3>React</h3>
+          </div>
+
+          <div class="skill-card">
+            <span>Styling</span>
+            <h3>Tailwind CSS</h3>
+          </div>
+
+          <div class="skill-card">
+            <span>Mobile</span>
+            <h3>iOS App UI</h3>
+          </div>
+
+          <div class="skill-card">
+            <span>Backend</span>
+            <h3>Node.js, Express</h3>
+          </div>
+
+          <div class="skill-card">
+            <span>Database</span>
+            <h3>MySQL</h3>
+          </div>
+
+          <div class="skill-card">
+            <span>Workflow</span>
+            <h3>Git & GitHub</h3>
+          </div>
+
+          <div class="skill-card">
+            <span>Deployment</span>
+            <h3>Hosting, domains, servers</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">Selected Work</span>
+            <h2>Real projects that show my personal work and progress.</h2>
+          </div>
+
+          <p>
+            A focused collection of websites, platforms, and app work that represent my current development experience.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal delay-1" style="--glow: rgba(96, 165, 250, 0.18);">
+            <div class="project-meta">
+              <div>
+                <div class="project-number">01</div>
+              </div>
+
+              <span class="project-type">Business Website</span>
+            </div>
+
+            <div class="project-content">
+              <h3>Wired.mk</h3>
+              <p>
+                A modern business website for an electrical services company. The project focuses on presenting services,
+                company identity, trust, and contact options through a clean responsive layout and professional visual style.
+              </p>
+
+              <div class="project-details">
+                <div class="detail-box">
+                  <span>Role</span>
+                  <strong>Website design & development</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Focus</span>
+                  <strong>Company presentation</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Status</span>
+                  <strong>Live website</strong>
+                </div>
+              </div>
+
+              <div class="tags">
+                <span class="tag">Business Website</span>
+                <span class="tag">Responsive Design</span>
+                <span class="tag">Modern UI</span>
+                <span class="tag">Company Branding</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://wired.mk" target="_blank" class="project-link live">Visit wired.mk</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-2" style="--glow: rgba(34, 211, 238, 0.16);">
+            <div class="project-meta">
+              <div>
+                <div class="project-number">02</div>
+              </div>
+
+              <span class="project-type">Company Website</span>
+            </div>
+
+            <div class="project-content">
+              <h3>Veshalla.info</h3>
+              <p>
+                A professional website created to present information clearly and make the organization or service easier
+                to understand online. The project focuses on structured content, clean navigation, and accessible design.
+              </p>
+
+              <div class="project-details">
+                <div class="detail-box">
+                  <span>Role</span>
+                  <strong>Website development</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Focus</span>
+                  <strong>Information structure</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Status</span>
+                  <strong>Live website</strong>
+                </div>
+              </div>
+
+              <div class="tags">
+                <span class="tag">Website</span>
+                <span class="tag">Responsive Layout</span>
+                <span class="tag">Content Structure</span>
+                <span class="tag">UI Design</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://veshalla.info" target="_blank" class="project-link live">Visit veshalla.info</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-3" style="--glow: rgba(167, 139, 250, 0.16);">
+            <div class="project-meta">
+              <div>
+                <div class="project-number">03</div>
+              </div>
+
+              <span class="project-type">Corporate Website</span>
+            </div>
+
+            <div class="project-content">
+              <h3>Euroinvest.site</h3>
+              <p>
+                A corporate-style website built to present a professional online identity. The work is focused on strong
+                first impression, clean sections, service presentation, and a more serious business-oriented look.
+              </p>
+
+              <div class="project-details">
+                <div class="detail-box">
+                  <span>Role</span>
+                  <strong>Frontend development</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Focus</span>
+                  <strong>Corporate identity</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Status</span>
+                  <strong>Live website</strong>
+                </div>
+              </div>
+
+              <div class="tags">
+                <span class="tag">Corporate Website</span>
+                <span class="tag">Professional UI</span>
+                <span class="tag">Landing Page</span>
+                <span class="tag">Responsive</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://euroinvest.site" target="_blank" class="project-link live">Visit euroinvest.site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-4" style="--glow: rgba(52, 211, 153, 0.15);">
+            <div class="project-meta">
+              <div>
+                <div class="project-number">04</div>
+              </div>
+
+              <span class="project-type">Booking Platform</span>
+            </div>
+
+            <div class="project-content">
+              <h3>Bozvill.com</h3>
+              <p>
+                A booking-focused web project built for managing reservations and presenting accommodation availability.
+                The project shows experience with practical user flows, forms, booking logic, and system-style thinking.
+              </p>
+
+              <div class="project-details">
+                <div class="detail-box">
+                  <span>Role</span>
+                  <strong>Web system development</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Focus</span>
+                  <strong>Bookings and availability</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Status</span>
+                  <strong>Live website</strong>
+                </div>
+              </div>
+
+              <div class="tags">
+                <span class="tag">Booking System</span>
+                <span class="tag">Forms</span>
+                <span class="tag">Availability Logic</span>
+                <span class="tag">Web App</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://bozvill.com" target="_blank" class="project-link live">Visit bozvill.com</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-4" style="--glow: rgba(245, 158, 11, 0.16);">
+            <div class="project-meta">
+              <div>
+                <div class="project-number">05</div>
+              </div>
+
+              <span class="project-type">iOS App</span>
+            </div>
+
+            <div class="project-content">
+              <h3>Damask</h3>
+              <p>
+                An iOS food ordering app concept designed for a restaurant/fast-food experience. The app focuses on mobile
+                usability, clean ordering flow, product presentation, and a simple interface for customers.
+              </p>
+
+              <div class="project-details">
+                <div class="detail-box">
+                  <span>Role</span>
+                  <strong>App design & development</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Platform</span>
+                  <strong>iOS only</strong>
+                </div>
+
+                <div class="detail-box">
+                  <span>Focus</span>
+                  <strong>Food ordering experience</strong>
+                </div>
+              </div>
+
+              <div class="tags">
+                <span class="tag">iOS App</span>
+                <span class="tag">Food Ordering</span>
+                <span class="tag">Mobile UI</span>
+                <span class="tag">Customer Flow</span>
+              </div>
+
+              <div class="project-links">
+                <a href="#contact" class="project-link secondary">Request App Details</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="label">Contact</span>
+          <h2>Interested in working together or seeing more details?</h2>
+          <p>
+            You can contact me by email for project details, collaboration, internships, freelance work, or to view more
+            information about my websites and app work.
+          </p>
+
+          <div class="actions" style="justify-content:center;">
+            <a href="mailto:gertirexhepi06@gmail.com" class="btn btn-primary">Email Me</a>
+            <a href="https://github.com/gerti064" target="_blank" class="btn btn-glass">GitHub</a>
+            <a href="https://www.linkedin.com/" target="_blank" class="btn btn-glass">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Gerti Rexhepi. Designed and built as a personal portfolio.
+    </div>
+  </footer>
+</body>
+</html>
